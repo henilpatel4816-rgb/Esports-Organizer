@@ -1,0 +1,92 @@
+Build a fully immersive, production-ready esports organization website for "Vexor Esports" using React, Three.js (via @react-three/fiber and @react-three/drei), Framer Motion, and Tailwind CSS.
+
+--- BRAND & IDENTITY ---
+Organization name: Vexor Esports
+Primary colors: Deep black (#0A0A0F), Electric blue (#0057FF), Accent blue (#00AAFF)
+Typography: Use "Rajdhani" or "Orbitron" from Google Fonts for headings, "Inter" for body
+Tagline: "Dominate the Game"
+Logo placeholder: Animated geometric "V" mark in blue on black
+
+--- VISUAL STYLE ---
+Full 3D immersive experience using Three.js canvas as background
+Particle systems, floating 3D geometric shapes, and animated grid lines
+Subtle glowing blue neon accents on borders and interactive elements
+Dark glassmorphism cards (backdrop-filter blur with black/blue tint)
+Smooth scroll-triggered animations via Framer Motion
+No flat or 2D-only sections — every section has a 3D element or depth layer
+
+--- PAGES & SECTIONS ---
+
+1. HERO SECTION
+   - Full-viewport Three.js canvas background with animated 3D particle field
+   - Rotating 3D "V" logo mesh in the center
+   - Animated headline: "Vexor Esports — Dominate the Game"
+   - CTA buttons: "Meet the Team" and "View Matches" with glowing blue hover effect
+   - Scroll-down indicator with pulse animation
+
+2. ABOUT SECTION
+   - Two-column layout: animated 3D trophy/shield model on left, text on right
+   - Short org description: "Vexor Esports is a competitive gaming organization built for champions. We train, compete, and conquer."
+   - Animated stat counters: Total Players, Tournaments Won, Years Active, Global Rank
+
+3. TEAMS / ROSTERS SECTION
+   - Tabs for each game: BGMI, Valorant, Free Fire, Pokémon Unite
+   - Player cards with: avatar, in-game name, role, social link
+   - Cards have 3D tilt effect on hover (use react-tilt or CSS transform)
+   - Glowing border on card hover
+
+4. MATCH SCHEDULE SECTION
+   - Live match ticker at top (marquee-style scroll)
+   - Table showing: Date, Tournament, Game, Opponent, Status (Upcoming / Live / Won / Lost)
+   - "Live" badge pulses in red, "Won" in green, "Upcoming" in blue
+
+5. TRAINING FACILITY SECTION
+   - Fullscreen parallax section titled "The Vexor Den"
+   - 3D animated room or arena model (use a simple Three.js scene with boxes/planes as stand-in)
+   - Description: "Our facility is equipped with high-performance rigs and dedicated coaching staff."
+
+6. ACHIEVEMENTS / TROPHIES SECTION
+   - 3D spinning trophy models for each major win
+   - Timeline layout with year, tournament name, game, placement
+   - Blue glowing line connecting achievements
+
+7. PARTNERS & SPONSORS SECTION
+   - Dark glassmorphism cards for each sponsor logo placeholder
+   - Hover: card lifts with blue glow shadow
+
+8. CONTACT / JOIN US SECTION
+   - Split layout: contact form (name, email, game, message) on left
+   - Social links (Instagram, YouTube, Twitter, Discord) with animated icons on right
+   - Form submission shows a glowing success animation
+
+9. FOOTER
+   - Dark background with blue accent line at top
+   - Navigation links, social icons, copyright: "© 2025 Vexor Esports. All rights reserved."
+
+--- BACKEND REQUIREMENTS ---
+Use Node.js + Express.js for the backend API.
+
+Endpoints to build:
+  GET  /api/team         → returns roster data (name, game, role, avatar)
+  GET  /api/matches      → returns match schedule (date, game, opponent, status)
+  GET  /api/achievements → returns trophy/achievement list
+  POST /api/contact      → accepts contact form submission, logs to console or saves to file
+  GET  /api/stats        → returns org stats (players, wins, tournaments, years)
+
+Use CORS middleware.
+Use dotenv for environment variables.
+Data can be hardcoded JSON for now — no database required.
+Folder structure: /client (React app), /server (Express API)
+
+--- TECH STACK SUMMARY ---
+Frontend: React 18, Vite, Three.js, @react-three/fiber, @react-three/drei, Framer Motion, Tailwind CSS, Axios
+Backend: Node.js, Express.js, CORS, dotenv
+Fonts: Google Fonts (Orbitron, Inter)
+Icons: Lucide React or React Icons
+
+--- EXTRA REQUIREMENTS ---
+Fully responsive (mobile, tablet, desktop)
+Loading screen with animated Vexor logo and progress bar
+Smooth page transitions
+All 3D scenes must degrade gracefully on low-end devices (fallback to CSS animations)
+SEO-ready meta tags in index.html

@@ -3,13 +3,23 @@ info:
   # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: Vexor Esports API specification
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: team
+    description: Team roster operations
+  - name: matches
+    description: Match schedule operations
+  - name: achievements
+    description: Achievement and trophy operations
+  - name: contact
+    description: Contact form operations
+  - name: stats
+    description: Organization stats operations
 paths:
   /healthz:
     get:
@@ -24,6 +34,83 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /team:
+    get:
+      operationId: getTeam
+      tags: [team]
+      summary: Get team roster
+      description: Returns all players grouped by game
+      responses:
+        "200":
+          description: Team roster
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Player"
+  /matches:
+    get:
+      operationId: getMatches
+      tags: [matches]
+      summary: Get match schedule
+      description: Returns all matches
+      responses:
+        "200":
+          description: Match schedule
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Match"
+  /achievements:
+    get:
+      operationId: getAchievements
+      tags: [achievements]
+      summary: Get achievements
+      description: Returns all achievements and trophies
+      responses:
+        "200":
+          description: Achievements list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Achievement"
+  /contact:
+    post:
+      operationId: submitContact
+      tags: [contact]
+      summary: Submit contact form
+      description: Submit a contact form message
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ContactForm"
+      responses:
+        "200":
+          description: Contact form submitted successfully
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContactResponse"
+  /stats:
+    get:
+      operationId: getStats
+      tags: [stats]
+      summary: Get organization stats
+      description: Returns overall organization statistics
+      responses:
+        "200":
+          description: Organization statistics
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OrgStats"
 components:
   schemas:
     HealthStatus:
@@ -33,4 +120,115 @@ components:
           type: string
       required:
         - status
-
+    Player:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        ign:
+          type: string
+        role:
+          type: string
+        game:
+          type: string
+        avatar:
+          type: string
+        socialLink:
+          type: string
+      required:
+        - id
+        - name
+        - ign
+        - role
+        - game
+        - avatar
+        - socialLink
+    Match:
+      type: object
+      properties:
+        id:
+          type: string
+        date:
+          type: string
+        tournament:
+          type: string
+        game:
+          type: string
+        opponent:
+          type: string
+        status:
+          type: string
+          enum: [Upcoming, Live, Won, Lost]
+        score:
+          type: string
+      required:
+        - id
+        - date
+        - tournament
+        - game
+        - opponent
+        - status
+    Achievement:
+      type: object
+      properties:
+        id:
+          type: string
+        year:
+          type: string
+        tournament:
+          type: string
+        game:
+          type: string
+        placement:
+          type: string
+        prize:
+          type: string
+      required:
+        - id
+        - year
+        - tournament
+        - game
+        - placement
+    ContactForm:
+      type: object
+      properties:
+        name:
+          type: string
+        email:
+          type: string
+        game:
+          type: string
+        message:
+          type: string
+      required:
+        - name
+        - email
+        - message
+    ContactResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        message:
+          type: string
+      required:
+        - success
+        - message
+    OrgStats:
+      type: object
+      properties:
+        totalPlayers:
+          type: number
+        tournamentsWon:
+          type: number
+        yearsActive:
+          type: number
+        globalRank:
+          type: number
+      required:
+        - totalPlayers
+        - tournamentsWon
+        - yearsActive
+        - globalRank
