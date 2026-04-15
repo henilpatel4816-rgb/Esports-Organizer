@@ -63,6 +63,13 @@ export function Navbar() {
           >
             Join Us
           </a>
+          <a
+            href="#admin"
+            data-testid="button-admin-nav"
+            className="px-4 py-2 bg-white/5 border border-white/20 text-gray-400 font-heading text-xs font-bold tracking-widest uppercase hover:bg-white/10 hover:text-white transition-all duration-200"
+          >
+            Admin
+          </a>
         </div>
 
         <button
@@ -90,6 +97,13 @@ export function Navbar() {
               {link.label}
             </a>
           ))}
+          <a
+            href="#admin"
+            onClick={() => setMobileOpen(false)}
+            className="block py-3 text-sm text-gray-500 hover:text-white font-sans tracking-wider uppercase"
+          >
+            Admin Panel
+          </a>
         </motion.div>
       )}
     </motion.nav>

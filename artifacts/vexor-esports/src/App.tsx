@@ -1,4 +1,4 @@
-import React, { Suspense } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Switch, Route, Router as WouterRouter } from "wouter";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
@@ -27,6 +27,28 @@ const queryClient = new QueryClient({
   },
 });
 
+function isAdminUrl() {
+  const path = window.location.pathname;
+  const hash = window.location.hash;
+  return path.includes("/admin") || hash === "#admin" || hash.startsWith("#admin");
+}
+
+function useAdminRoute() {
+  const [showAdmin, setShowAdmin] = useState(isAdminUrl);
+
+  useEffect(() => {
+    const update = () => setShowAdmin(isAdminUrl());
+    window.addEventListener("popstate", update);
+    window.addEventListener("hashchange", update);
+    return () => {
+      window.removeEventListener("popstate", update);
+      window.removeEventListener("hashchange", update);
+    };
+  }, []);
+
+  return showAdmin;
+}
+
 function Home() {
   return (
     <div className="min-h-[100dvh] w-full bg-background text-foreground flex flex-col">
@@ -49,6 +71,10 @@ function Home() {
 }
 
 function Router() {
+  const showAdmin = useAdminRoute();
+
+  if (showAdmin) return <AdminPage />;
+
   return (
     <Switch>
       <Route path="/admin" component={AdminPage} />

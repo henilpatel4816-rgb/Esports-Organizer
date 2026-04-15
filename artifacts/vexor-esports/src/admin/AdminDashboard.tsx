@@ -51,12 +51,13 @@ export function AdminDashboard() {
         <div className="flex items-center gap-4">
           <a
             href="/"
+            onClick={() => { window.location.hash = ""; }}
             className="text-xs text-gray-400 hover:text-[#0057FF] transition-colors font-mono tracking-widest"
           >
             ← LIVE SITE
           </a>
           <button
-            onClick={logout}
+            onClick={() => { logout(); window.location.hash = ""; window.location.replace("/"); }}
             className="text-xs text-red-400 hover:text-red-300 transition-colors font-mono tracking-widest px-3 py-1.5 rounded border border-red-400/20 hover:border-red-400/40"
           >
             LOGOUT
