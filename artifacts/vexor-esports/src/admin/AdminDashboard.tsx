@@ -5,6 +5,7 @@ import { PlayersTab } from "./tabs/PlayersTab";
 import { MatchesTab } from "./tabs/MatchesTab";
 import { AchievementsTab } from "./tabs/AchievementsTab";
 import { CreatorsTab } from "./tabs/CreatorsTab";
+import { SponsorsTab } from "./tabs/SponsorsTab";
 import { StatsTab } from "./tabs/StatsTab";
 
 const TABS = [
@@ -12,6 +13,7 @@ const TABS = [
   { id: "matches", label: "Matches", icon: "⚔️" },
   { id: "achievements", label: "Achievements", icon: "🏆" },
   { id: "creators", label: "Creators", icon: "🎥" },
+  { id: "sponsors", label: "Sponsors", icon: "🤝" },
   { id: "stats", label: "Stats", icon: "📊" },
 ] as const;
 
@@ -107,6 +109,7 @@ export function AdminDashboard() {
               {activeTab === "matches" && <MatchesTab />}
               {activeTab === "achievements" && <AchievementsTab />}
               {activeTab === "creators" && <CreatorsTab />}
+              {activeTab === "sponsors" && <SponsorsTab />}
               {activeTab === "stats" && <StatsTab />}
             </motion.div>
           </AnimatePresence>

@@ -11,6 +11,7 @@ import type { GetCreatorsResponseItem } from "@workspace/api-client-react";
 import { AdminModal } from "../components/AdminModal";
 import { FormField } from "../components/FormField";
 import { TabHeader } from "../components/TabHeader";
+import { ImageUpload } from "../components/ImageUpload";
 
 type CreatorForm = Omit<GetCreatorsResponseItem, "id">;
 const EMPTY: CreatorForm = { name: "", handle: "", platform: "YouTube", game: "", followers: "", avatar: "", link: "", bio: "" };
@@ -69,7 +70,7 @@ export function CreatorsTab() {
           <table className="w-full text-sm">
             <thead>
               <tr style={{ background: "rgba(0,87,255,0.08)", borderBottom: "1px solid #0057FF20" }}>
-                {["Avatar", "Name", "Handle", "Platform", "Game", "Followers", "Actions"].map((h) => (
+                {["Photo", "Name", "Handle", "Platform", "Game", "Followers", "Actions"].map((h) => (
                   <th key={h} className="text-left px-4 py-3 text-xs font-mono text-gray-400 uppercase tracking-widest whitespace-nowrap">{h}</th>
                 ))}
               </tr>
@@ -78,7 +79,7 @@ export function CreatorsTab() {
               {creators.map((c, i) => (
                 <tr key={c.id} className="border-b border-white/5 hover:bg-white/3 transition-colors" style={{ background: i % 2 === 0 ? "transparent" : "rgba(255,255,255,0.01)" }}>
                   <td className="px-4 py-3">
-                    <img src={c.avatar} alt={c.name} className="w-9 h-9 rounded-full border object-cover" style={{ borderColor: (PLATFORM_COLORS[c.platform] ?? "#0057FF") + "60" }} />
+                    <img src={c.avatar || `https://api.dicebear.com/9.x/adventurer/svg?seed=${c.handle}`} alt={c.name} className="w-10 h-10 rounded-full border object-cover" style={{ borderColor: (PLATFORM_COLORS[c.platform] ?? "#0057FF") + "60" }} />
                   </td>
                   <td className="px-4 py-3 text-white font-medium">{c.name}</td>
                   <td className="px-4 py-3 font-mono text-sm" style={{ color: PLATFORM_COLORS[c.platform] ?? "#0057FF" }}>{c.handle}</td>
@@ -99,7 +100,7 @@ export function CreatorsTab() {
         </div>
       )}
       <AdminModal open={modal.open} title={modal.editing ? "Edit Creator" : "Add Creator"} onClose={close}>
-        <form onSubmit={handleSubmit} className="space-y-3">
+        <form onSubmit={handleSubmit} className="space-y-4 max-h-[70vh] overflow-y-auto pr-1">
           <div className="grid grid-cols-2 gap-3">
             <FormField label="Full Name" name="name" value={form.name} onChange={handleChange} placeholder="Aryan Khanna" required />
             <FormField label="Handle" name="handle" value={form.handle} onChange={handleChange} placeholder="@AryanVex" required />
@@ -112,7 +113,13 @@ export function CreatorsTab() {
             <FormField label="Followers" name="followers" value={form.followers} onChange={handleChange} placeholder="1.2M" required />
             <FormField label="Profile Link" name="link" value={form.link} onChange={handleChange} placeholder="https://youtube.com/@..." required />
           </div>
-          <FormField label="Avatar URL" name="avatar" value={form.avatar} onChange={handleChange} placeholder="https://..." required />
+
+          <ImageUpload
+            value={form.avatar}
+            onChange={(url) => setForm((f) => ({ ...f, avatar: url }))}
+            label="Creator Photo"
+          />
+
           <FormField label="Bio" name="bio" value={form.bio ?? ""} onChange={handleChange} as="textarea" placeholder="Short bio about the creator..." />
           <ModalActions onCancel={close} isPending={createCreator.isPending || updateCreator.isPending} isEditing={!!modal.editing} />
         </form>

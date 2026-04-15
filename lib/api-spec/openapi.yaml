@@ -22,6 +22,8 @@ tags:
     description: Organization stats operations
   - name: creators
     description: Content creator operations
+  - name: sponsors
+    description: Sponsor management
   - name: admin
     description: Admin authentication
 paths:
@@ -353,6 +355,80 @@ paths:
               schema:
                 $ref: "#/components/schemas/DeleteResponse"
 
+  /sponsors:
+    get:
+      operationId: getSponsors
+      tags: [sponsors]
+      summary: Get sponsors
+      responses:
+        "200":
+          description: Sponsors list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Sponsor"
+    post:
+      operationId: createSponsor
+      tags: [sponsors]
+      summary: Create a sponsor
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SponsorBody"
+      responses:
+        "201":
+          description: Created sponsor
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Sponsor"
+
+  /sponsors/{id}:
+    put:
+      operationId: updateSponsor
+      tags: [sponsors]
+      summary: Update a sponsor
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SponsorBody"
+      responses:
+        "200":
+          description: Updated sponsor
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Sponsor"
+    delete:
+      operationId: deleteSponsor
+      tags: [sponsors]
+      summary: Delete a sponsor
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Deleted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DeleteResponse"
+
   /contact:
     post:
       operationId: submitContact
@@ -444,6 +520,22 @@ components:
         - success
         - message
 
+    SocialLinks:
+      type: object
+      properties:
+        twitter:
+          type: string
+        youtube:
+          type: string
+        instagram:
+          type: string
+        tiktok:
+          type: string
+        twitch:
+          type: string
+        facebook:
+          type: string
+
     Player:
       type: object
       properties:
@@ -459,8 +551,8 @@ components:
           type: string
         avatar:
           type: string
-        socialLink:
-          type: string
+        socialLinks:
+          $ref: "#/components/schemas/SocialLinks"
       required:
         - id
         - name
@@ -468,7 +560,6 @@ components:
         - role
         - game
         - avatar
-        - socialLink
 
     PlayerBody:
       type: object
@@ -483,15 +574,14 @@ components:
           type: string
         avatar:
           type: string
-        socialLink:
-          type: string
+        socialLinks:
+          $ref: "#/components/schemas/SocialLinks"
       required:
         - name
         - ign
         - role
         - game
         - avatar
-        - socialLink
 
     Match:
       type: object
@@ -643,6 +733,57 @@ components:
         - followers
         - avatar
         - link
+
+    Sponsor:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        category:
+          type: string
+        logo:
+          type: string
+        website:
+          type: string
+        tier:
+          type: string
+          enum: [platinum, gold, silver, partner]
+        abbr:
+          type: string
+      required:
+        - id
+        - name
+        - category
+        - logo
+        - website
+        - tier
+        - abbr
+
+    SponsorBody:
+      type: object
+      properties:
+        name:
+          type: string
+        category:
+          type: string
+        logo:
+          type: string
+        website:
+          type: string
+        tier:
+          type: string
+          enum: [platinum, gold, silver, partner]
+        abbr:
+          type: string
+      required:
+        - name
+        - category
+        - logo
+        - website
+        - tier
+        - abbr
 
     ContactForm:
       type: object

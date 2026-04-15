@@ -37,7 +37,16 @@ export const GetTeamResponseItem = zod.object({
   role: zod.string(),
   game: zod.string(),
   avatar: zod.string(),
-  socialLink: zod.string(),
+  socialLinks: zod
+    .object({
+      twitter: zod.string().optional(),
+      youtube: zod.string().optional(),
+      instagram: zod.string().optional(),
+      tiktok: zod.string().optional(),
+      twitch: zod.string().optional(),
+      facebook: zod.string().optional(),
+    })
+    .optional(),
 });
 export const GetTeamResponse = zod.array(GetTeamResponseItem);
 
@@ -50,7 +59,16 @@ export const CreatePlayerBody = zod.object({
   role: zod.string(),
   game: zod.string(),
   avatar: zod.string(),
-  socialLink: zod.string(),
+  socialLinks: zod
+    .object({
+      twitter: zod.string().optional(),
+      youtube: zod.string().optional(),
+      instagram: zod.string().optional(),
+      tiktok: zod.string().optional(),
+      twitch: zod.string().optional(),
+      facebook: zod.string().optional(),
+    })
+    .optional(),
 });
 
 /**
@@ -66,7 +84,16 @@ export const UpdatePlayerBody = zod.object({
   role: zod.string(),
   game: zod.string(),
   avatar: zod.string(),
-  socialLink: zod.string(),
+  socialLinks: zod
+    .object({
+      twitter: zod.string().optional(),
+      youtube: zod.string().optional(),
+      instagram: zod.string().optional(),
+      tiktok: zod.string().optional(),
+      twitch: zod.string().optional(),
+      facebook: zod.string().optional(),
+    })
+    .optional(),
 });
 
 export const UpdatePlayerResponse = zod.object({
@@ -76,7 +103,16 @@ export const UpdatePlayerResponse = zod.object({
   role: zod.string(),
   game: zod.string(),
   avatar: zod.string(),
-  socialLink: zod.string(),
+  socialLinks: zod
+    .object({
+      twitter: zod.string().optional(),
+      youtube: zod.string().optional(),
+      instagram: zod.string().optional(),
+      tiktok: zod.string().optional(),
+      twitch: zod.string().optional(),
+      facebook: zod.string().optional(),
+    })
+    .optional(),
 });
 
 /**
@@ -283,6 +319,70 @@ export const DeleteCreatorParams = zod.object({
 });
 
 export const DeleteCreatorResponse = zod.object({
+  success: zod.boolean(),
+  message: zod.string(),
+});
+
+/**
+ * @summary Get sponsors
+ */
+export const GetSponsorsResponseItem = zod.object({
+  id: zod.string(),
+  name: zod.string(),
+  category: zod.string(),
+  logo: zod.string(),
+  website: zod.string(),
+  tier: zod.enum(["platinum", "gold", "silver", "partner"]),
+  abbr: zod.string(),
+});
+export const GetSponsorsResponse = zod.array(GetSponsorsResponseItem);
+
+/**
+ * @summary Create a sponsor
+ */
+export const CreateSponsorBody = zod.object({
+  name: zod.string(),
+  category: zod.string(),
+  logo: zod.string(),
+  website: zod.string(),
+  tier: zod.enum(["platinum", "gold", "silver", "partner"]),
+  abbr: zod.string(),
+});
+
+/**
+ * @summary Update a sponsor
+ */
+export const UpdateSponsorParams = zod.object({
+  id: zod.coerce.string(),
+});
+
+export const UpdateSponsorBody = zod.object({
+  name: zod.string(),
+  category: zod.string(),
+  logo: zod.string(),
+  website: zod.string(),
+  tier: zod.enum(["platinum", "gold", "silver", "partner"]),
+  abbr: zod.string(),
+});
+
+export const UpdateSponsorResponse = zod.object({
+  id: zod.string(),
+  name: zod.string(),
+  category: zod.string(),
+  logo: zod.string(),
+  website: zod.string(),
+  tier: zod.enum(["platinum", "gold", "silver", "partner"]),
+  abbr: zod.string(),
+});
+
+/**
+ * @summary Delete a sponsor
+ */
+export const DeleteSponsorParams = zod.object({
+  id: zod.coerce.string(),
+});
+
+export const DeleteSponsorResponse = zod.object({
   success: zod.boolean(),
   message: zod.string(),
 });

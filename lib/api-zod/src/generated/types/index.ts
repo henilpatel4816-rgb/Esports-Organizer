@@ -25,3 +25,8 @@ export * from "./matchStatus";
 export * from "./orgStats";
 export * from "./player";
 export * from "./playerBody";
+export * from "./socialLinks";
+export * from "./sponsor";
+export * from "./sponsorBody";
+export * from "./sponsorBodyTier";
+export * from "./sponsorTier";

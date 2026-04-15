@@ -24,6 +24,15 @@ export interface DeleteResponse {
   message: string;
 }
 
+export interface SocialLinks {
+  twitter?: string;
+  youtube?: string;
+  instagram?: string;
+  tiktok?: string;
+  twitch?: string;
+  facebook?: string;
+}
+
 export interface Player {
   id: string;
   name: string;
@@ -31,7 +40,7 @@ export interface Player {
   role: string;
   game: string;
   avatar: string;
-  socialLink: string;
+  socialLinks?: SocialLinks;
 }
 
 export interface PlayerBody {
@@ -40,7 +49,7 @@ export interface PlayerBody {
   role: string;
   game: string;
   avatar: string;
-  socialLink: string;
+  socialLinks?: SocialLinks;
 }
 
 export type MatchStatus = (typeof MatchStatus)[keyof typeof MatchStatus];
@@ -141,6 +150,44 @@ export interface CreatorBody {
   avatar: string;
   link: string;
   bio?: string;
+}
+
+export type SponsorTier = (typeof SponsorTier)[keyof typeof SponsorTier];
+
+export const SponsorTier = {
+  platinum: "platinum",
+  gold: "gold",
+  silver: "silver",
+  partner: "partner",
+} as const;
+
+export interface Sponsor {
+  id: string;
+  name: string;
+  category: string;
+  logo: string;
+  website: string;
+  tier: SponsorTier;
+  abbr: string;
+}
+
+export type SponsorBodyTier =
+  (typeof SponsorBodyTier)[keyof typeof SponsorBodyTier];
+
+export const SponsorBodyTier = {
+  platinum: "platinum",
+  gold: "gold",
+  silver: "silver",
+  partner: "partner",
+} as const;
+
+export interface SponsorBody {
+  name: string;
+  category: string;
+  logo: string;
+  website: string;
+  tier: SponsorBodyTier;
+  abbr: string;
 }
 
 export interface ContactForm {

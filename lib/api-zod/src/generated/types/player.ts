@@ -5,6 +5,7 @@
  * Vexor Esports API specification
  * OpenAPI spec version: 0.1.0
  */
+import type { SocialLinks } from "./socialLinks";
 
 export interface Player {
   id: string;
@@ -13,5 +14,5 @@ export interface Player {
   role: string;
   game: string;
   avatar: string;
-  socialLink: string;
+  socialLinks?: SocialLinks;
 }

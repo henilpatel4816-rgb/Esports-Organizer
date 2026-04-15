@@ -5,6 +5,7 @@ import teamRouter from "./team";
 import matchesRouter from "./matches";
 import achievementsRouter from "./achievements";
 import creatorsRouter from "./creators";
+import sponsorsRouter from "./sponsors";
 import contactRouter from "./contact";
 import statsRouter from "./stats";
 
@@ -16,6 +17,7 @@ router.use(teamRouter);
 router.use(matchesRouter);
 router.use(achievementsRouter);
 router.use(creatorsRouter);
+router.use(sponsorsRouter);
 router.use(contactRouter);
 router.use(statsRouter);
 

@@ -1,3 +1,12 @@
+export interface SocialLinks {
+  twitter?: string;
+  youtube?: string;
+  instagram?: string;
+  tiktok?: string;
+  twitch?: string;
+  facebook?: string;
+}
+
 export interface Player {
   id: string;
   name: string;
@@ -5,7 +14,7 @@ export interface Player {
   role: string;
   game: string;
   avatar: string;
-  socialLink: string;
+  socialLinks?: SocialLinks;
 }
 
 export interface Match {
@@ -37,6 +46,16 @@ export interface Creator {
   avatar: string;
   link: string;
   bio?: string;
+}
+
+export interface Sponsor {
+  id: string;
+  name: string;
+  category: string;
+  logo: string;
+  website: string;
+  tier: "platinum" | "gold" | "silver" | "partner";
+  abbr: string;
 }
 
 export interface OrgStats {

@@ -32,6 +32,8 @@ import type {
   OrgStats,
   Player,
   PlayerBody,
+  Sponsor,
+  SponsorBody,
 } from "./api.schemas";
 
 import { customFetch } from "../custom-fetch";
@@ -1518,6 +1520,338 @@ export const useDeleteCreator = <
   TContext
 > => {
   return useMutation(getDeleteCreatorMutationOptions(options));
+};
+
+/**
+ * @summary Get sponsors
+ */
+export const getGetSponsorsUrl = () => {
+  return `/api/sponsors`;
+};
+
+export const getSponsors = async (
+  options?: RequestInit,
+): Promise<Sponsor[]> => {
+  return customFetch<Sponsor[]>(getGetSponsorsUrl(), {
+    ...options,
+    method: "GET",
+  });
+};
+
+export const getGetSponsorsQueryKey = () => {
+  return [`/api/sponsors`] as const;
+};
+
+export const getGetSponsorsQueryOptions = <
+  TData = Awaited<ReturnType<typeof getSponsors>>,
+  TError = ErrorType<unknown>,
+>(options?: {
+  query?: UseQueryOptions<
+    Awaited<ReturnType<typeof getSponsors>>,
+    TError,
+    TData
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}) => {
+  const { query: queryOptions, request: requestOptions } = options ?? {};
+
+  const queryKey = queryOptions?.queryKey ?? getGetSponsorsQueryKey();
+
+  const queryFn: QueryFunction<Awaited<ReturnType<typeof getSponsors>>> = ({
+    signal,
+  }) => getSponsors({ signal, ...requestOptions });
+
+  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+    Awaited<ReturnType<typeof getSponsors>>,
+    TError,
+    TData
+  > & { queryKey: QueryKey };
+};
+
+export type GetSponsorsQueryResult = NonNullable<
+  Awaited<ReturnType<typeof getSponsors>>
+>;
+export type GetSponsorsQueryError = ErrorType<unknown>;
+
+/**
+ * @summary Get sponsors
+ */
+
+export function useGetSponsors<
+  TData = Awaited<ReturnType<typeof getSponsors>>,
+  TError = ErrorType<unknown>,
+>(options?: {
+  query?: UseQueryOptions<
+    Awaited<ReturnType<typeof getSponsors>>,
+    TError,
+    TData
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+  const queryOptions = getGetSponsorsQueryOptions(options);
+
+  const query = useQuery(queryOptions) as UseQueryResult<TData, TError> & {
+    queryKey: QueryKey;
+  };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+/**
+ * @summary Create a sponsor
+ */
+export const getCreateSponsorUrl = () => {
+  return `/api/sponsors`;
+};
+
+export const createSponsor = async (
+  sponsorBody: SponsorBody,
+  options?: RequestInit,
+): Promise<Sponsor> => {
+  return customFetch<Sponsor>(getCreateSponsorUrl(), {
+    ...options,
+    method: "POST",
+    headers: { "Content-Type": "application/json", ...options?.headers },
+    body: JSON.stringify(sponsorBody),
+  });
+};
+
+export const getCreateSponsorMutationOptions = <
+  TError = ErrorType<unknown>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof createSponsor>>,
+    TError,
+    { data: BodyType<SponsorBody> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof createSponsor>>,
+  TError,
+  { data: BodyType<SponsorBody> },
+  TContext
+> => {
+  const mutationKey = ["createSponsor"];
+  const { mutation: mutationOptions, request: requestOptions } = options
+    ? options.mutation &&
+      "mutationKey" in options.mutation &&
+      options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey }, request: undefined };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof createSponsor>>,
+    { data: BodyType<SponsorBody> }
+  > = (props) => {
+    const { data } = props ?? {};
+
+    return createSponsor(data, requestOptions);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type CreateSponsorMutationResult = NonNullable<
+  Awaited<ReturnType<typeof createSponsor>>
+>;
+export type CreateSponsorMutationBody = BodyType<SponsorBody>;
+export type CreateSponsorMutationError = ErrorType<unknown>;
+
+/**
+ * @summary Create a sponsor
+ */
+export const useCreateSponsor = <
+  TError = ErrorType<unknown>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof createSponsor>>,
+    TError,
+    { data: BodyType<SponsorBody> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationResult<
+  Awaited<ReturnType<typeof createSponsor>>,
+  TError,
+  { data: BodyType<SponsorBody> },
+  TContext
+> => {
+  return useMutation(getCreateSponsorMutationOptions(options));
+};
+
+/**
+ * @summary Update a sponsor
+ */
+export const getUpdateSponsorUrl = (id: string) => {
+  return `/api/sponsors/${id}`;
+};
+
+export const updateSponsor = async (
+  id: string,
+  sponsorBody: SponsorBody,
+  options?: RequestInit,
+): Promise<Sponsor> => {
+  return customFetch<Sponsor>(getUpdateSponsorUrl(id), {
+    ...options,
+    method: "PUT",
+    headers: { "Content-Type": "application/json", ...options?.headers },
+    body: JSON.stringify(sponsorBody),
+  });
+};
+
+export const getUpdateSponsorMutationOptions = <
+  TError = ErrorType<unknown>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof updateSponsor>>,
+    TError,
+    { id: string; data: BodyType<SponsorBody> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof updateSponsor>>,
+  TError,
+  { id: string; data: BodyType<SponsorBody> },
+  TContext
+> => {
+  const mutationKey = ["updateSponsor"];
+  const { mutation: mutationOptions, request: requestOptions } = options
+    ? options.mutation &&
+      "mutationKey" in options.mutation &&
+      options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey }, request: undefined };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof updateSponsor>>,
+    { id: string; data: BodyType<SponsorBody> }
+  > = (props) => {
+    const { id, data } = props ?? {};
+
+    return updateSponsor(id, data, requestOptions);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type UpdateSponsorMutationResult = NonNullable<
+  Awaited<ReturnType<typeof updateSponsor>>
+>;
+export type UpdateSponsorMutationBody = BodyType<SponsorBody>;
+export type UpdateSponsorMutationError = ErrorType<unknown>;
+
+/**
+ * @summary Update a sponsor
+ */
+export const useUpdateSponsor = <
+  TError = ErrorType<unknown>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof updateSponsor>>,
+    TError,
+    { id: string; data: BodyType<SponsorBody> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationResult<
+  Awaited<ReturnType<typeof updateSponsor>>,
+  TError,
+  { id: string; data: BodyType<SponsorBody> },
+  TContext
+> => {
+  return useMutation(getUpdateSponsorMutationOptions(options));
+};
+
+/**
+ * @summary Delete a sponsor
+ */
+export const getDeleteSponsorUrl = (id: string) => {
+  return `/api/sponsors/${id}`;
+};
+
+export const deleteSponsor = async (
+  id: string,
+  options?: RequestInit,
+): Promise<DeleteResponse> => {
+  return customFetch<DeleteResponse>(getDeleteSponsorUrl(id), {
+    ...options,
+    method: "DELETE",
+  });
+};
+
+export const getDeleteSponsorMutationOptions = <
+  TError = ErrorType<unknown>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof deleteSponsor>>,
+    TError,
+    { id: string },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof deleteSponsor>>,
+  TError,
+  { id: string },
+  TContext
+> => {
+  const mutationKey = ["deleteSponsor"];
+  const { mutation: mutationOptions, request: requestOptions } = options
+    ? options.mutation &&
+      "mutationKey" in options.mutation &&
+      options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey }, request: undefined };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof deleteSponsor>>,
+    { id: string }
+  > = (props) => {
+    const { id } = props ?? {};
+
+    return deleteSponsor(id, requestOptions);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type DeleteSponsorMutationResult = NonNullable<
+  Awaited<ReturnType<typeof deleteSponsor>>
+>;
+
+export type DeleteSponsorMutationError = ErrorType<unknown>;
+
+/**
+ * @summary Delete a sponsor
+ */
+export const useDeleteSponsor = <
+  TError = ErrorType<unknown>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof deleteSponsor>>,
+    TError,
+    { id: string },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationResult<
+  Awaited<ReturnType<typeof deleteSponsor>>,
+  TError,
+  { id: string },
+  TContext
+> => {
+  return useMutation(getDeleteSponsorMutationOptions(options));
 };
 
 /**
