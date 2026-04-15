@@ -20,13 +20,16 @@ tags:
     description: Contact form operations
   - name: stats
     description: Organization stats operations
+  - name: creators
+    description: Content creator operations
+  - name: admin
+    description: Admin authentication
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -34,12 +37,31 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /admin/login:
+    post:
+      operationId: adminLogin
+      tags: [admin]
+      summary: Admin login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AdminLoginBody"
+      responses:
+        "200":
+          description: Login result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminLoginResponse"
+
   /team:
     get:
       operationId: getTeam
       tags: [team]
       summary: Get team roster
-      description: Returns all players grouped by game
       responses:
         "200":
           description: Team roster
@@ -49,12 +71,71 @@ paths:
                 type: array
                 items:
                   $ref: "#/components/schemas/Player"
+    post:
+      operationId: createPlayer
+      tags: [team]
+      summary: Create a player
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PlayerBody"
+      responses:
+        "201":
+          description: Created player
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Player"
+
+  /team/{id}:
+    put:
+      operationId: updatePlayer
+      tags: [team]
+      summary: Update a player
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PlayerBody"
+      responses:
+        "200":
+          description: Updated player
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Player"
+    delete:
+      operationId: deletePlayer
+      tags: [team]
+      summary: Delete a player
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Deleted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DeleteResponse"
+
   /matches:
     get:
       operationId: getMatches
       tags: [matches]
       summary: Get match schedule
-      description: Returns all matches
       responses:
         "200":
           description: Match schedule
@@ -64,12 +145,71 @@ paths:
                 type: array
                 items:
                   $ref: "#/components/schemas/Match"
+    post:
+      operationId: createMatch
+      tags: [matches]
+      summary: Create a match
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MatchBody"
+      responses:
+        "201":
+          description: Created match
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Match"
+
+  /matches/{id}:
+    put:
+      operationId: updateMatch
+      tags: [matches]
+      summary: Update a match
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MatchBody"
+      responses:
+        "200":
+          description: Updated match
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Match"
+    delete:
+      operationId: deleteMatch
+      tags: [matches]
+      summary: Delete a match
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Deleted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DeleteResponse"
+
   /achievements:
     get:
       operationId: getAchievements
       tags: [achievements]
       summary: Get achievements
-      description: Returns all achievements and trophies
       responses:
         "200":
           description: Achievements list
@@ -79,12 +219,145 @@ paths:
                 type: array
                 items:
                   $ref: "#/components/schemas/Achievement"
+    post:
+      operationId: createAchievement
+      tags: [achievements]
+      summary: Create an achievement
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AchievementBody"
+      responses:
+        "201":
+          description: Created achievement
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Achievement"
+
+  /achievements/{id}:
+    put:
+      operationId: updateAchievement
+      tags: [achievements]
+      summary: Update an achievement
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AchievementBody"
+      responses:
+        "200":
+          description: Updated achievement
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Achievement"
+    delete:
+      operationId: deleteAchievement
+      tags: [achievements]
+      summary: Delete an achievement
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Deleted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DeleteResponse"
+
+  /creators:
+    get:
+      operationId: getCreators
+      tags: [creators]
+      summary: Get content creators
+      responses:
+        "200":
+          description: Content creators list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Creator"
+    post:
+      operationId: createCreator
+      tags: [creators]
+      summary: Add a content creator
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreatorBody"
+      responses:
+        "201":
+          description: Created creator
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Creator"
+
+  /creators/{id}:
+    put:
+      operationId: updateCreator
+      tags: [creators]
+      summary: Update a content creator
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreatorBody"
+      responses:
+        "200":
+          description: Updated creator
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Creator"
+    delete:
+      operationId: deleteCreator
+      tags: [creators]
+      summary: Delete a content creator
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Deleted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DeleteResponse"
+
   /contact:
     post:
       operationId: submitContact
       tags: [contact]
       summary: Submit contact form
-      description: Submit a contact form message
       requestBody:
         required: true
         content:
@@ -98,12 +371,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ContactResponse"
+
   /stats:
     get:
       operationId: getStats
       tags: [stats]
       summary: Get organization stats
-      description: Returns overall organization statistics
       responses:
         "200":
           description: Organization statistics
@@ -111,6 +384,24 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/OrgStats"
+    put:
+      operationId: updateStats
+      tags: [stats]
+      summary: Update organization stats
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/OrgStats"
+      responses:
+        "200":
+          description: Updated stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OrgStats"
+
 components:
   schemas:
     HealthStatus:
@@ -120,6 +411,39 @@ components:
           type: string
       required:
         - status
+
+    AdminLoginBody:
+      type: object
+      properties:
+        password:
+          type: string
+      required:
+        - password
+
+    AdminLoginResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        token:
+          type: string
+        message:
+          type: string
+      required:
+        - success
+        - message
+
+    DeleteResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        message:
+          type: string
+      required:
+        - success
+        - message
+
     Player:
       type: object
       properties:
@@ -145,6 +469,30 @@ components:
         - game
         - avatar
         - socialLink
+
+    PlayerBody:
+      type: object
+      properties:
+        name:
+          type: string
+        ign:
+          type: string
+        role:
+          type: string
+        game:
+          type: string
+        avatar:
+          type: string
+        socialLink:
+          type: string
+      required:
+        - name
+        - ign
+        - role
+        - game
+        - avatar
+        - socialLink
+
     Match:
       type: object
       properties:
@@ -170,6 +518,30 @@ components:
         - game
         - opponent
         - status
+
+    MatchBody:
+      type: object
+      properties:
+        date:
+          type: string
+        tournament:
+          type: string
+        game:
+          type: string
+        opponent:
+          type: string
+        status:
+          type: string
+          enum: [Upcoming, Live, Won, Lost]
+        score:
+          type: string
+      required:
+        - date
+        - tournament
+        - game
+        - opponent
+        - status
+
     Achievement:
       type: object
       properties:
@@ -191,6 +563,87 @@ components:
         - tournament
         - game
         - placement
+
+    AchievementBody:
+      type: object
+      properties:
+        year:
+          type: string
+        tournament:
+          type: string
+        game:
+          type: string
+        placement:
+          type: string
+        prize:
+          type: string
+      required:
+        - year
+        - tournament
+        - game
+        - placement
+
+    Creator:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        handle:
+          type: string
+        platform:
+          type: string
+          enum: [YouTube, Twitch, Instagram, TikTok, Twitter]
+        game:
+          type: string
+        followers:
+          type: string
+        avatar:
+          type: string
+        link:
+          type: string
+        bio:
+          type: string
+      required:
+        - id
+        - name
+        - handle
+        - platform
+        - game
+        - followers
+        - avatar
+        - link
+
+    CreatorBody:
+      type: object
+      properties:
+        name:
+          type: string
+        handle:
+          type: string
+        platform:
+          type: string
+          enum: [YouTube, Twitch, Instagram, TikTok, Twitter]
+        game:
+          type: string
+        followers:
+          type: string
+        avatar:
+          type: string
+        link:
+          type: string
+        bio:
+          type: string
+      required:
+        - name
+        - handle
+        - platform
+        - game
+        - followers
+        - avatar
+        - link
+
     ContactForm:
       type: object
       properties:
@@ -206,6 +659,7 @@ components:
         - name
         - email
         - message
+
     ContactResponse:
       type: object
       properties:
@@ -216,6 +670,7 @@ components:
       required:
         - success
         - message
+
     OrgStats:
       type: object
       properties:

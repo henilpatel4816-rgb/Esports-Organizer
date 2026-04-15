@@ -5,7 +5,6 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
 
-// Components
 import { LoadingScreen } from "@/components/ui/loading-screen";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -15,8 +14,10 @@ import { Teams } from "@/components/sections/Teams";
 import { MatchSchedule } from "@/components/sections/MatchSchedule";
 import { TrainingFacility } from "@/components/sections/TrainingFacility";
 import { Achievements } from "@/components/sections/Achievements";
+import { ContentCreators } from "@/components/sections/ContentCreators";
 import { Sponsors } from "@/components/sections/Sponsors";
 import { Contact } from "@/components/sections/Contact";
+import { AdminPage } from "@/admin/AdminPage";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -38,6 +39,7 @@ function Home() {
         <MatchSchedule />
         <TrainingFacility />
         <Achievements />
+        <ContentCreators />
         <Sponsors />
         <Contact />
       </main>
@@ -49,6 +51,7 @@ function Home() {
 function Router() {
   return (
     <Switch>
+      <Route path="/admin" component={AdminPage} />
       <Route path="/" component={Home} />
       <Route component={NotFound} />
     </Switch>

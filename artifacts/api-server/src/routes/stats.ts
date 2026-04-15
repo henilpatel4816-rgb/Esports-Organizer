@@ -1,18 +1,17 @@
 import { Router, type IRouter } from "express";
-import { GetStatsResponse } from "@workspace/api-zod";
+import { GetStatsResponse, UpdateStatsBody } from "@workspace/api-zod";
+import { stats } from "../store";
 
 const router: IRouter = Router();
 
-const stats = {
-  totalPlayers: 16,
-  tournamentsWon: 5,
-  yearsActive: 3,
-  globalRank: 12,
-};
+router.get("/stats", (_req, res) => {
+  res.json(GetStatsResponse.parse(stats));
+});
 
-router.get("/stats", (req, res) => {
-  const data = GetStatsResponse.parse(stats);
-  res.json(data);
+router.put("/stats", (req, res) => {
+  const body = UpdateStatsBody.parse(req.body);
+  Object.assign(stats, body);
+  res.json(GetStatsResponse.parse(stats));
 });
 
 export default router;

@@ -7,10 +7,21 @@
  */
 
 export * from "./achievement";
+export * from "./achievementBody";
+export * from "./adminLoginBody";
+export * from "./adminLoginResponse";
 export * from "./contactForm";
 export * from "./contactResponse";
+export * from "./creator";
+export * from "./creatorBody";
+export * from "./creatorBodyPlatform";
+export * from "./creatorPlatform";
+export * from "./deleteResponse";
 export * from "./healthStatus";
 export * from "./match";
+export * from "./matchBody";
+export * from "./matchBodyStatus";
 export * from "./matchStatus";
 export * from "./orgStats";
 export * from "./player";
+export * from "./playerBody";

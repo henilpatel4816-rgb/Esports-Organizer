@@ -8,7 +8,6 @@
 import * as zod from "zod";
 
 /**
- * Returns server health status
  * @summary Health check
  */
 export const HealthCheckResponse = zod.object({
@@ -16,7 +15,19 @@ export const HealthCheckResponse = zod.object({
 });
 
 /**
- * Returns all players grouped by game
+ * @summary Admin login
+ */
+export const AdminLoginBody = zod.object({
+  password: zod.string(),
+});
+
+export const AdminLoginResponse = zod.object({
+  success: zod.boolean(),
+  token: zod.string().optional(),
+  message: zod.string(),
+});
+
+/**
  * @summary Get team roster
  */
 export const GetTeamResponseItem = zod.object({
@@ -31,7 +42,56 @@ export const GetTeamResponseItem = zod.object({
 export const GetTeamResponse = zod.array(GetTeamResponseItem);
 
 /**
- * Returns all matches
+ * @summary Create a player
+ */
+export const CreatePlayerBody = zod.object({
+  name: zod.string(),
+  ign: zod.string(),
+  role: zod.string(),
+  game: zod.string(),
+  avatar: zod.string(),
+  socialLink: zod.string(),
+});
+
+/**
+ * @summary Update a player
+ */
+export const UpdatePlayerParams = zod.object({
+  id: zod.coerce.string(),
+});
+
+export const UpdatePlayerBody = zod.object({
+  name: zod.string(),
+  ign: zod.string(),
+  role: zod.string(),
+  game: zod.string(),
+  avatar: zod.string(),
+  socialLink: zod.string(),
+});
+
+export const UpdatePlayerResponse = zod.object({
+  id: zod.string(),
+  name: zod.string(),
+  ign: zod.string(),
+  role: zod.string(),
+  game: zod.string(),
+  avatar: zod.string(),
+  socialLink: zod.string(),
+});
+
+/**
+ * @summary Delete a player
+ */
+export const DeletePlayerParams = zod.object({
+  id: zod.coerce.string(),
+});
+
+export const DeletePlayerResponse = zod.object({
+  success: zod.boolean(),
+  message: zod.string(),
+});
+
+/**
  * @summary Get match schedule
  */
 export const GetMatchesResponseItem = zod.object({
@@ -46,7 +106,56 @@ export const GetMatchesResponseItem = zod.object({
 export const GetMatchesResponse = zod.array(GetMatchesResponseItem);
 
 /**
- * Returns all achievements and trophies
+ * @summary Create a match
+ */
+export const CreateMatchBody = zod.object({
+  date: zod.string(),
+  tournament: zod.string(),
+  game: zod.string(),
+  opponent: zod.string(),
+  status: zod.enum(["Upcoming", "Live", "Won", "Lost"]),
+  score: zod.string().optional(),
+});
+
+/**
+ * @summary Update a match
+ */
+export const UpdateMatchParams = zod.object({
+  id: zod.coerce.string(),
+});
+
+export const UpdateMatchBody = zod.object({
+  date: zod.string(),
+  tournament: zod.string(),
+  game: zod.string(),
+  opponent: zod.string(),
+  status: zod.enum(["Upcoming", "Live", "Won", "Lost"]),
+  score: zod.string().optional(),
+});
+
+export const UpdateMatchResponse = zod.object({
+  id: zod.string(),
+  date: zod.string(),
+  tournament: zod.string(),
+  game: zod.string(),
+  opponent: zod.string(),
+  status: zod.enum(["Upcoming", "Live", "Won", "Lost"]),
+  score: zod.string().optional(),
+});
+
+/**
+ * @summary Delete a match
+ */
+export const DeleteMatchParams = zod.object({
+  id: zod.coerce.string(),
+});
+
+export const DeleteMatchResponse = zod.object({
+  success: zod.boolean(),
+  message: zod.string(),
+});
+
+/**
  * @summary Get achievements
  */
 export const GetAchievementsResponseItem = zod.object({
@@ -60,7 +169,125 @@ export const GetAchievementsResponseItem = zod.object({
 export const GetAchievementsResponse = zod.array(GetAchievementsResponseItem);
 
 /**
- * Submit a contact form message
+ * @summary Create an achievement
+ */
+export const CreateAchievementBody = zod.object({
+  year: zod.string(),
+  tournament: zod.string(),
+  game: zod.string(),
+  placement: zod.string(),
+  prize: zod.string().optional(),
+});
+
+/**
+ * @summary Update an achievement
+ */
+export const UpdateAchievementParams = zod.object({
+  id: zod.coerce.string(),
+});
+
+export const UpdateAchievementBody = zod.object({
+  year: zod.string(),
+  tournament: zod.string(),
+  game: zod.string(),
+  placement: zod.string(),
+  prize: zod.string().optional(),
+});
+
+export const UpdateAchievementResponse = zod.object({
+  id: zod.string(),
+  year: zod.string(),
+  tournament: zod.string(),
+  game: zod.string(),
+  placement: zod.string(),
+  prize: zod.string().optional(),
+});
+
+/**
+ * @summary Delete an achievement
+ */
+export const DeleteAchievementParams = zod.object({
+  id: zod.coerce.string(),
+});
+
+export const DeleteAchievementResponse = zod.object({
+  success: zod.boolean(),
+  message: zod.string(),
+});
+
+/**
+ * @summary Get content creators
+ */
+export const GetCreatorsResponseItem = zod.object({
+  id: zod.string(),
+  name: zod.string(),
+  handle: zod.string(),
+  platform: zod.enum(["YouTube", "Twitch", "Instagram", "TikTok", "Twitter"]),
+  game: zod.string(),
+  followers: zod.string(),
+  avatar: zod.string(),
+  link: zod.string(),
+  bio: zod.string().optional(),
+});
+export const GetCreatorsResponse = zod.array(GetCreatorsResponseItem);
+
+/**
+ * @summary Add a content creator
+ */
+export const CreateCreatorBody = zod.object({
+  name: zod.string(),
+  handle: zod.string(),
+  platform: zod.enum(["YouTube", "Twitch", "Instagram", "TikTok", "Twitter"]),
+  game: zod.string(),
+  followers: zod.string(),
+  avatar: zod.string(),
+  link: zod.string(),
+  bio: zod.string().optional(),
+});
+
+/**
+ * @summary Update a content creator
+ */
+export const UpdateCreatorParams = zod.object({
+  id: zod.coerce.string(),
+});
+
+export const UpdateCreatorBody = zod.object({
+  name: zod.string(),
+  handle: zod.string(),
+  platform: zod.enum(["YouTube", "Twitch", "Instagram", "TikTok", "Twitter"]),
+  game: zod.string(),
+  followers: zod.string(),
+  avatar: zod.string(),
+  link: zod.string(),
+  bio: zod.string().optional(),
+});
+
+export const UpdateCreatorResponse = zod.object({
+  id: zod.string(),
+  name: zod.string(),
+  handle: zod.string(),
+  platform: zod.enum(["YouTube", "Twitch", "Instagram", "TikTok", "Twitter"]),
+  game: zod.string(),
+  followers: zod.string(),
+  avatar: zod.string(),
+  link: zod.string(),
+  bio: zod.string().optional(),
+});
+
+/**
+ * @summary Delete a content creator
+ */
+export const DeleteCreatorParams = zod.object({
+  id: zod.coerce.string(),
+});
+
+export const DeleteCreatorResponse = zod.object({
+  success: zod.boolean(),
+  message: zod.string(),
+});
+
+/**
  * @summary Submit contact form
  */
 export const SubmitContactBody = zod.object({
@@ -76,10 +303,26 @@ export const SubmitContactResponse = zod.object({
 });
 
 /**
- * Returns overall organization statistics
  * @summary Get organization stats
  */
 export const GetStatsResponse = zod.object({
+  totalPlayers: zod.number(),
+  tournamentsWon: zod.number(),
+  yearsActive: zod.number(),
+  globalRank: zod.number(),
+});
+
+/**
+ * @summary Update organization stats
+ */
+export const UpdateStatsBody = zod.object({
+  totalPlayers: zod.number(),
+  tournamentsWon: zod.number(),
+  yearsActive: zod.number(),
+  globalRank: zod.number(),
+});
+
+export const UpdateStatsResponse = zod.object({
   totalPlayers: zod.number(),
   tournamentsWon: zod.number(),
   yearsActive: zod.number(),

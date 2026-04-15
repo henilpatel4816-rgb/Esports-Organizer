@@ -1,158 +1,41 @@
 import { Router, type IRouter } from "express";
-import { GetTeamResponse } from "@workspace/api-zod";
+import {
+  GetTeamResponse,
+  CreatePlayerBody,
+  UpdatePlayerBody,
+  UpdatePlayerParams,
+  DeletePlayerParams,
+} from "@workspace/api-zod";
+import { players, nextId } from "../store";
 
 const router: IRouter = Router();
 
-const players = [
-  {
-    id: "1",
-    name: "Arjun Sharma",
-    ign: "VxArjun",
-    role: "IGL",
-    game: "BGMI",
-    avatar: "https://api.dicebear.com/9.x/adventurer/svg?seed=VxArjun",
-    socialLink: "https://twitter.com/vxarjun",
-  },
-  {
-    id: "2",
-    name: "Rohan Mehta",
-    ign: "VxRohan",
-    role: "Entry Fragger",
-    game: "BGMI",
-    avatar: "https://api.dicebear.com/9.x/adventurer/svg?seed=VxRohan",
-    socialLink: "https://twitter.com/vxrohan",
-  },
-  {
-    id: "3",
-    name: "Priya Nair",
-    ign: "VxPriya",
-    role: "Sniper",
-    game: "BGMI",
-    avatar: "https://api.dicebear.com/9.x/adventurer/svg?seed=VxPriya",
-    socialLink: "https://twitter.com/vxpriya",
-  },
-  {
-    id: "4",
-    name: "Karan Gupta",
-    ign: "VxKaran",
-    role: "Support",
-    game: "BGMI",
-    avatar: "https://api.dicebear.com/9.x/adventurer/svg?seed=VxKaran",
-    socialLink: "https://twitter.com/vxkaran",
-  },
-  {
-    id: "5",
-    name: "Siddharth Rao",
-    ign: "VxSid",
-    role: "Duelist",
-    game: "Valorant",
-    avatar: "https://api.dicebear.com/9.x/adventurer/svg?seed=VxSid",
-    socialLink: "https://twitter.com/vxsid",
-  },
-  {
-    id: "6",
-    name: "Aanya Joshi",
-    ign: "VxAanya",
-    role: "Controller",
-    game: "Valorant",
-    avatar: "https://api.dicebear.com/9.x/adventurer/svg?seed=VxAanya",
-    socialLink: "https://twitter.com/vxaanya",
-  },
-  {
-    id: "7",
-    name: "Vikram Desai",
-    ign: "VxVikram",
-    role: "Initiator",
-    game: "Valorant",
-    avatar: "https://api.dicebear.com/9.x/adventurer/svg?seed=VxVikram",
-    socialLink: "https://twitter.com/vxvikram",
-  },
-  {
-    id: "8",
-    name: "Neha Singh",
-    ign: "VxNeha",
-    role: "Sentinel",
-    game: "Valorant",
-    avatar: "https://api.dicebear.com/9.x/adventurer/svg?seed=VxNeha",
-    socialLink: "https://twitter.com/vxneha",
-  },
-  {
-    id: "9",
-    name: "Amit Patel",
-    ign: "VxAmit",
-    role: "Rusher",
-    game: "Free Fire",
-    avatar: "https://api.dicebear.com/9.x/adventurer/svg?seed=VxAmit",
-    socialLink: "https://twitter.com/vxamit",
-  },
-  {
-    id: "10",
-    name: "Divya Kumar",
-    ign: "VxDivya",
-    role: "Supporter",
-    game: "Free Fire",
-    avatar: "https://api.dicebear.com/9.x/adventurer/svg?seed=VxDivya",
-    socialLink: "https://twitter.com/vxdivya",
-  },
-  {
-    id: "11",
-    name: "Raj Verma",
-    ign: "VxRaj",
-    role: "Sniper",
-    game: "Free Fire",
-    avatar: "https://api.dicebear.com/9.x/adventurer/svg?seed=VxRaj",
-    socialLink: "https://twitter.com/vxraj",
-  },
-  {
-    id: "12",
-    name: "Ishaan Tiwari",
-    ign: "VxIshaan",
-    role: "All-Rounder",
-    game: "Free Fire",
-    avatar: "https://api.dicebear.com/9.x/adventurer/svg?seed=VxIshaan",
-    socialLink: "https://twitter.com/vxishaan",
-  },
-  {
-    id: "13",
-    name: "Meera Pillai",
-    ign: "VxMeera",
-    role: "Attacker",
-    game: "Pokémon Unite",
-    avatar: "https://api.dicebear.com/9.x/adventurer/svg?seed=VxMeera",
-    socialLink: "https://twitter.com/vxmeera",
-  },
-  {
-    id: "14",
-    name: "Akash Bhatia",
-    ign: "VxAkash",
-    role: "Defender",
-    game: "Pokémon Unite",
-    avatar: "https://api.dicebear.com/9.x/adventurer/svg?seed=VxAkash",
-    socialLink: "https://twitter.com/vxakash",
-  },
-  {
-    id: "15",
-    name: "Riya Kapoor",
-    ign: "VxRiya",
-    role: "Supporter",
-    game: "Pokémon Unite",
-    avatar: "https://api.dicebear.com/9.x/adventurer/svg?seed=VxRiya",
-    socialLink: "https://twitter.com/vxriya",
-  },
-  {
-    id: "16",
-    name: "Vivek Chandra",
-    ign: "VxVivek",
-    role: "Speedster",
-    game: "Pokémon Unite",
-    avatar: "https://api.dicebear.com/9.x/adventurer/svg?seed=VxVivek",
-    socialLink: "https://twitter.com/vxvivek",
-  },
-];
+router.get("/team", (_req, res) => {
+  res.json(GetTeamResponse.parse(players));
+});
 
-router.get("/team", (req, res) => {
-  const data = GetTeamResponse.parse(players);
-  res.json(data);
+router.post("/team", (req, res) => {
+  const body = CreatePlayerBody.parse(req.body);
+  const player = { id: nextId(), ...body };
+  players.push(player);
+  res.status(201).json(player);
+});
+
+router.put("/team/:id", (req, res) => {
+  const { id } = UpdatePlayerParams.parse(req.params);
+  const body = UpdatePlayerBody.parse(req.body);
+  const idx = players.findIndex((p) => p.id === id);
+  if (idx === -1) return res.status(404).json({ success: false, message: "Player not found" });
+  players[idx] = { ...players[idx], ...body };
+  res.json(players[idx]);
+});
+
+router.delete("/team/:id", (req, res) => {
+  const { id } = DeletePlayerParams.parse(req.params);
+  const idx = players.findIndex((p) => p.id === id);
+  if (idx === -1) return res.status(404).json({ success: false, message: "Player not found" });
+  players.splice(idx, 1);
+  res.json({ success: true, message: "Player deleted" });
 });
 
 export default router;

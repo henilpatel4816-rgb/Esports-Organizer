@@ -9,8 +9,32 @@ export interface HealthStatus {
   status: string;
 }
 
+export interface AdminLoginBody {
+  password: string;
+}
+
+export interface AdminLoginResponse {
+  success: boolean;
+  token?: string;
+  message: string;
+}
+
+export interface DeleteResponse {
+  success: boolean;
+  message: string;
+}
+
 export interface Player {
   id: string;
+  name: string;
+  ign: string;
+  role: string;
+  game: string;
+  avatar: string;
+  socialLink: string;
+}
+
+export interface PlayerBody {
   name: string;
   ign: string;
   role: string;
@@ -38,6 +62,25 @@ export interface Match {
   score?: string;
 }
 
+export type MatchBodyStatus =
+  (typeof MatchBodyStatus)[keyof typeof MatchBodyStatus];
+
+export const MatchBodyStatus = {
+  Upcoming: "Upcoming",
+  Live: "Live",
+  Won: "Won",
+  Lost: "Lost",
+} as const;
+
+export interface MatchBody {
+  date: string;
+  tournament: string;
+  game: string;
+  opponent: string;
+  status: MatchBodyStatus;
+  score?: string;
+}
+
 export interface Achievement {
   id: string;
   year: string;
@@ -45,6 +88,59 @@ export interface Achievement {
   game: string;
   placement: string;
   prize?: string;
+}
+
+export interface AchievementBody {
+  year: string;
+  tournament: string;
+  game: string;
+  placement: string;
+  prize?: string;
+}
+
+export type CreatorPlatform =
+  (typeof CreatorPlatform)[keyof typeof CreatorPlatform];
+
+export const CreatorPlatform = {
+  YouTube: "YouTube",
+  Twitch: "Twitch",
+  Instagram: "Instagram",
+  TikTok: "TikTok",
+  Twitter: "Twitter",
+} as const;
+
+export interface Creator {
+  id: string;
+  name: string;
+  handle: string;
+  platform: CreatorPlatform;
+  game: string;
+  followers: string;
+  avatar: string;
+  link: string;
+  bio?: string;
+}
+
+export type CreatorBodyPlatform =
+  (typeof CreatorBodyPlatform)[keyof typeof CreatorBodyPlatform];
+
+export const CreatorBodyPlatform = {
+  YouTube: "YouTube",
+  Twitch: "Twitch",
+  Instagram: "Instagram",
+  TikTok: "TikTok",
+  Twitter: "Twitter",
+} as const;
+
+export interface CreatorBody {
+  name: string;
+  handle: string;
+  platform: CreatorBodyPlatform;
+  game: string;
+  followers: string;
+  avatar: string;
+  link: string;
+  bio?: string;
 }
 
 export interface ContactForm {
