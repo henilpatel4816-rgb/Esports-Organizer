@@ -84,10 +84,6 @@ export function AdminLogin() {
             {isPending ? "AUTHENTICATING..." : "ENTER COMMAND CENTER"}
           </button>
         </form>
-
-        <p className="text-center text-xs text-gray-600 mt-6 font-mono">
-          Default password: vexoradmin2025
-        </p>
       </motion.div>
     </div>
   );
